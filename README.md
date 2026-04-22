@@ -15,7 +15,7 @@ Even Gemini 3 Pro can't ground what it sees.
 
 When asked to locate a specific object in a crowded image (e.g. "find tangerine #57"), state-of-the-art VLMs produce plausible-sounding but spatially incorrect answers. They reason *about* the image without anchoring that reasoning to real pixel coordinates.
 
-Geometry problem solving is an extreme case of this. Human solvers routinely draw auxiliary lines, mark points, and trisect angles — constructions that don't exist in the original diagram but make the problem tractable. Most VLMs can't.
+Geometry problem solving is an first case of this. Human solvers routinely draw auxiliary lines, mark points, and trisect angles — constructions that don't exist in the original diagram but make the problem tractable. Most VLMs can't.
 
 ---
 
@@ -105,8 +105,6 @@ Circle  = frozenset(point names)
 Segment = frozenset(point names)
 ```
 
-This avoids false positives from graph rebuilds.
-
 ### What broke, and what we shipped
 
 SFT on NeMo-RL for a VLM turned into a practical PEFT case study:
@@ -154,7 +152,7 @@ A lightweight solver (Qwen 3.5 VL 9B) attempts each problem **twice** — once w
 ### Aggregate
 
 ```text
-Loss  =  R_render  +  R_judge  +  R_solve
+Loss  =  0.2 * R_render  +  0.4 * R_judge  +  0.4 * R_solve
 ```
 
 ---
