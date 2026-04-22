@@ -182,18 +182,3 @@ LPIPS against GT rendering, n=32 on `train_00500.jsonl`, greedy decoding, alex@5
 
 Key observation: **loss and LPIPS are not monotonically aligned** with checkpoint step. Step 30 has the lowest render_ok rate despite being later in training. This is why we validate every checkpoint with render + LPIPS probes, not loss alone.
 
-### Geometry3K inference baseline
-
-Measured on `hiyouga/geometry3k` train `[0:50]` using the original problem images (no aux lines yet):
-
-```text
-Total samples:                     50
-Valid predictions:                 46
-Correct:                           31
-API errors:                         4
-Accuracy over all samples:       62.0%
-Accuracy over valid predictions: 67.4%
-Valid answer rate:               92.0%
-```
-
-This is the baseline ΔG2U is measured against.
